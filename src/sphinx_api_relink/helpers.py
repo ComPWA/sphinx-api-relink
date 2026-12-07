@@ -319,6 +319,22 @@ def print_once(message: str, *, color: str = Fore.RED) -> None:
         from sphinx_api_relink.helpers import print_once
 
         print_once("This is an important message!", color=Fore.GREEN)
+
+    The color is omitted if the ``NO_COLOR`` environment variable is set (see
+    https://no-color.org) or if the output is not a terminal, unless ``FORCE_COLOR`` is
+    set.
     """
-    colored_text = f"{color}{message}{Style.RESET_ALL}"
-    print(colored_text)  # ruff: ignore[print]
+    if _supports_color():
+        message = f"{color}{message}{Style.RESET_ALL}"
+    print(message)  # ruff: ignore[print]
+
+
+def _supports_color() -> bool:
+    if "NO_COLOR" in os.environ:
+        return False
+    if "FORCE_COLOR" in os.environ:
+        return True
+    try:
+        return sys.stdout.isatty()
+    except (AttributeError, ValueError):
+        return False

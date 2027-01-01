@@ -46,7 +46,7 @@ Source = "https://github.com/ComPWA/sphinx-api-relink"
 
 [dependency-groups]
 dev = [
-    "ruff",
+    "ruff>=0.17.7",
     "ty",
     { include-group = "doc" },
     { include-group = "style" },
@@ -198,20 +198,21 @@ ignore = [
     "FBT",
     "PTH",
     "any-type",
-    "if-else-block-instead-of-if-exp",
-    "incorrect-blank-line-before-class",
+    "docstring-section-name-without-colon",
+    "if-else-assignment-to-same-variable",
+    "incorrect-blank-line-before-class-docstring",
     "line-too-long",
     "logging-f-string",
+    "manual-path-read",
+    "manual-path-write",
     "missing-copyright-notice",
-    "missing-dashed-underline-after-section",
-    "missing-section-name-colon",
+    "missing-docstring-section-underline",
     "missing-trailing-comma",
-    "multi-line-summary-second-line",
+    "multiline-docstring-summary-on-first-line",
     "non-empty-init-module",
     "outdated-version-block",
     "pytest-fixture-incorrect-parentheses-style",
-    "read-whole-file",
-    "redefined-loop-name",
+    "redefined-for-or-with-target",
     "reimplemented-starmap",
     "single-line-implicit-string-concatenation",
     "suspicious-subprocess-import",
@@ -222,7 +223,6 @@ ignore = [
     "undocumented-public-method",
     "undocumented-public-package",
     "unspecified-encoding",
-    "write-whole-file",
 ]
 select = ["ALL"]
 task-tags = ["cspell"]
@@ -243,10 +243,10 @@ split-on-trailing-comma = false
 "setup.py" = ["undocumented-public-module"]
 "tests/*" = [
     "D",
-    "implicit-namespace-package",
-    "too-many-arguments",
-    "magic-value-comparison",
     "assert",
+    "implicit-namespace-package",
+    "magic-value-comparison",
+    "too-many-parameters",
 ]
 
 [tool.ruff.lint.pydocstyle]
@@ -278,7 +278,7 @@ key-empty = "off"
 
 [[tool.tombi.schemas]]
 root = "tool.compwa.policy"
-path = "https://raw.githubusercontent.com/ComPWA/policy/0.10.7/compwa-policy.schema.json"
+path = "https://raw.githubusercontent.com/ComPWA/policy/0.10.13/compwa-policy.schema.json"
 include = ["pyproject.toml"]
 
 [tool.ty.rules]

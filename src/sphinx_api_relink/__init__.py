@@ -289,14 +289,14 @@ def _create_nodes(env: BuildEnvironment, title: str) -> list[nodes.Node]:
 
 
 def _wiki_role(pattern: str) -> RoleFunction:
-    def role(  # ruff: ignore[too-many-arguments, too-many-positional-arguments]
-        name: str,  # ruff: ignore[unused-function-argument]
+    def role(  # ruff: ignore[too-many-parameters, too-many-positional-parameters]
+        name: str,  # ruff: ignore[unused-function-parameter]
         rawtext: str,
         text: str,
-        lineno: int,  # ruff: ignore[unused-function-argument]
-        inliner: Inliner,  # ruff: ignore[unused-function-argument]
+        lineno: int,  # ruff: ignore[unused-function-parameter]
+        inliner: Inliner,  # ruff: ignore[unused-function-parameter]
         options: dict | None = None,
-        content: list[str] | None = None,  # ruff: ignore[unused-function-argument]
+        content: list[str] | None = None,  # ruff: ignore[unused-function-parameter]
     ) -> tuple[list[nodes.Node], list[nodes.system_message]]:
         output_text = text
         output_text = output_text.replace("_", " ")

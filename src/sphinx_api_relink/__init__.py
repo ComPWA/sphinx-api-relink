@@ -97,7 +97,7 @@ from sphinx_api_relink.linkcode import get_linkcode_resolve
 
 __SPHINX_VERSION = tuple(int(i) for i in version("sphinx").split(".") if i.isdigit())
 if __SPHINX_VERSION < (7, 3):
-    from sphinx.domains.python import parse_reftarget  # ty:ignore[import-not-found]
+    from sphinx.domains.python import parse_reftarget  # ty:ignore[missing-module-member]
 else:
     from sphinx.domains.python._annotations import parse_reftarget  # ruff: ignore[import-private-name]
 
@@ -306,4 +306,4 @@ def _wiki_role(pattern: str) -> RoleFunction:
         reference_node = nodes.reference(rawtext, output_text, refuri=url, **options)
         return [reference_node], []
 
-    return role  # ty:ignore[invalid-return-type]
+    return role  # ty:ignore[invalid-explicit-return]
